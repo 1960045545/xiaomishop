@@ -1,0 +1,60 @@
+{{ define "admin/focus/index.html" }}
+{{ template "admin/public/page_header.html" .}}
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+            <tr class="th">
+                <th>轮播图名称</th>
+                <th>轮播图类型</th>
+                <th>轮播图图片</th>
+                <th>跳转地址</th>
+                <th class="text-center">排序</th>
+                <th class="text-center">状态</th>
+                <th class="text-center">操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            <div class="panel page_header">
+                <a href="/admin/focus/add" class="btn btn-primary">增加轮播图</a>
+            </div>
+            {{range $key, $value := .focusList}}
+            <tr>
+                <td>{{$value.Title}}</td>
+                {{if eq $value.FocusType 1}}
+                    <td>网站</td>
+                {{else if eq $value.FocusType 2}}
+                    <td>小程序</td>
+                {{else}}
+                    <td>App</td>
+                {{end}}
+                <td>
+                    {{if ne $value.FocusImg ""}} 
+                        <img src="/{{$value.FocusImg}}" width="100">
+                    {{end}}
+                </td>
+                <td><a href="{{$value.Link}}">{{$value.Link}}</a></td>
+                <td class="text-center">
+                    <span class="spanNum" data-table="focus" data-field="sort" data-id="{{$value.Id}}" data-value="{{$value.Sort}}">{{$value.Sort}}</span>
+                </td>
+                <td align="center">
+                    {{if eq $value.Status 1}}
+                    <!-- ajax 异步修改数据库值 -->
+                    <img class="chStatus" data-id="{{$value.Id}}" data-table="focus" data-field="status" src="/static/admin/images/yes.gif">
+                    {{else}}
+                    <img class="chStatus" data-id="{{$value.Id}}" data-table="focus" data-field="status" src="/static/admin/images/no.gif">
+                    {{end}}
+                </td>
+                <td class="text-center">
+                    <a href="/admin/focus/edit?id={{$value.Id}}">修改</a>
+                    <a class="delete" href="/admin/focus/delete?id={{$value.Id}}">删除</a>
+                </td>
+            </tr>
+            {{end}}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
+
+{{end}}

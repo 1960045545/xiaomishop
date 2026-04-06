@@ -1,0 +1,70 @@
+{{ define "default/product/list.html" }}
+{{template "default/public/page_header.html" .}}
+{{template "default/public/middle_nav.html" .}}
+	<!-- start banner_y -->
+	<!-- end banner -->
+
+<script type="text/javascript" src="/static/admin/js/jqPaginator.js"></script>
+<link rel="stylesheet" href="/static/admin/bootstrap/css/bootstrap.css">	<!-- start danpin -->
+		<div class="danpin center">
+			
+			<div class="search-filter center">
+				<ul class="item show-less" id="list_item_class">
+					<span>分类:</span>
+					{{$currentCateId := .currentCateId}}
+					{{range $key, $bro := .brotherCateList}}
+						{{if eq $bro.Link ""}}
+							{{if eq $bro.Id $currentCateId}}
+							<li>
+								<a class="active" href="category?cate_id={{$currentCateId}}">{{$bro.Title}}</a>
+							</li>
+							{{else}}
+							<li>
+								<a href="category?cate_id={{$bro.Id}}">{{$bro.Title}}</a>
+							</li>
+							{{end}}
+						{{else}}
+						<li>
+							<a href="{{$bro.Link}}"></a>
+						</li>
+						{{end}}
+					{{end}}
+				</ul>
+			</div>
+
+			<div class="main center">
+				{{range $key, $goods := .goodsList}}
+				<div class="mingxing fl mb20" style="border:2px solid #fff;width:230px;cursor:pointer;" 
+				onmouseout="this.style.border='2px solid #fff'" onmousemove="this.style.border='2px solid red'">
+					<div class="sub_mingxing">
+						<a href="/detail?id={{$goods.Id}}" target="_blank">
+							<img src="{{$goods.GoodsImg | FormatImage}}" alt="">
+						</a>
+					</div>
+					<div class="pinpai"><a href="#" target="_blank">{{$goods.Title}}</a></div>
+					<div class="youhui">---</div>
+					<div class="jiage">{{$goods.Price}}元</div>
+				</div>
+				{{end}}
+			</div>
+			<div class="clear"></div>
+			<div id="pagination" class="pagination fr" totalPages="{{.totalPages}}" page="{{.page}}"></div>
+		</div>
+		{{template "default/public/page_footer.html" .}}
+	</body>
+</html>
+
+<script>
+    $("#pagination").jqPaginator({
+        totalPages: parseInt($("#pagination").attr("totalPages")),
+        visiblePages:5,
+        currentPage:parseInt($("#pagination").attr("page")),
+        onPageChange: function(num, type){
+            if (type == "change"){
+                location.href="/category?cate_id={{.currentCateId}}&page="+num;
+            }
+            console.log(num, type);
+        }
+    })
+</script>
+{{end}}

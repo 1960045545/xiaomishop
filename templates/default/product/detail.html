@@ -1,0 +1,211 @@
+{{define "default/product/detail.html"}}
+{{template "default/public/page_header.html" .}}
+{{template "default/public/middle_nav.html" .}}
+<link rel="stylesheet" type="text/css" href="/static/default/css/product.css">
+<div class="jieshao mt20 w">
+	<div class="left fl">
+		<div class="swiper-container">
+			<div class="swiper-wrapper item_focus" id="item_focus">
+                {{range $key, $image := .goodsImages}}
+				<div class="swiper-slide">
+					<img src="{{$image.ImgUrl}}" />
+				</div>
+                {{end}}
+			</div>
+
+			<div class="swiper-pagination"></div>
+			<div class="swiper-button-next"></div>
+			<div class="swiper-button-prev"></div>
+
+		</div>
+	</div>
+	<div class="right fr">
+		{{$goodsId := .goods.Id}}
+		<div class="h3 ml20 mt20" id="title" goods_id="{{$goodsId}}">{{.goods.Title}}</div>
+		<div class="jianjie mr40 ml20 mt10">{{.goods.SubTitle}}</div>
+		<div class="jiage ml20 mt10">{{.goods.Price}}元 　
+            <span class="old_price">{{.goods.MarketPrice}}元</span>
+        </div>
+		{{$relationGoodsLength := .relationGoods | len}}
+		{{if ne $relationGoodsLength 0}}
+		<div class="ft20 ml20 mt20">选择版本</div>
+		<div class="xzbb ml20 mt10 clearfix">
+			{{range $key, $value := .relationGoods}}
+			<div class="banben fl {{if eq $goodsId $value.Id}} active {{end}}">
+				<a href="/detail?id={{$value.Id}}">
+					<span>{{$value.GoodsVersion}}</span>
+					<span>{{$value.Price}}元</span>
+				</a>
+			</div>
+            {{end}}
+		</div>
+		{{end}}
+
+		{{$goodsColorLength := .goods.GoodsColor | len}}
+		{{if ne $goodsColorLength 0}}
+		<div class="ft20 ml20 mt10">选择颜色</div>
+		<div class="xzbb ml20 mt10 clearfix" id="color_list">
+			{{$goodsColor := .goods.GoodsColor}}
+            {{range $key, $color := .goodsColors}}
+			<div class="banben fl" goods_id="{{$goodsId}}" color_id="{{$color.Id}}">
+				<a>
+					<span class="yuandian" style="background: {{$color.ColorValue}}"></span>
+					<span class="yanse">{{$color.ColorName}}</span>
+				</a>
+			</div>
+            {{end}}
+		</div>
+		{{end}}
+
+		{{range $moreAttrName, $moreAttrValueList := .attrMap}}
+		<div class="ft20 ml20 mt10">{{$moreAttrName}}</div>
+		<div class="xzbb ml20 mt10 clearfix" id="color_list">
+			{{range $key, $value := $moreAttrValueList}}
+			<div class="banben fl">
+				<a>
+					<span class="attr">{{$value}}</span>
+				</a>
+			</div>
+			{{end}}
+		</div>
+		{{end}}
+
+		
+		<div class="xqxq mt10 ml20">
+			<div class="top1 mt10">
+				<div class="left1 fl">{{.goods.GoodsVersion}} 
+					<span id="color_name"></span>
+				</div>
+				<div class="right1 fr">{{.goods.Price}}元</div>
+				<div class="clear"></div>
+			</div>
+			<div class="bot mt20 ft20 ftbc">总计：999元</div>
+		</div>
+		<div class="xiadan ml20 mt10">
+			<input type="hidden" name="goods_id" value="{{$goodsId}}">
+			<input type="hidden" name="color_id" value="{{$goodsId}}">
+			<input class="jrgwc" type="button" name="jrgwc" id="addCart" value="加入购物车" />
+		</div>
+	</div>
+	<div class="clear"></div>
+</div>
+
+
+
+<div class="container clearfix">
+	<div class="c_left">
+		<h2>看了又看</h2>
+        {{range $key, $rGoods := .relationGoods}}
+		<div class="item">
+			<a target="_blank" href="#">
+				<img src="{{$rGoods.GoodsImg}}" />
+				<p class="price recommendLookPrice4183081">￥{{$rGoods.Price}}</p>
+				{{$rGoods.GoodsContent | Str2HTML}}
+			</a>
+		</div>
+        {{end}}
+	</div>
+	<div class="c_right">
+		<ul class="detail_list clearfix">
+			<li class="">详情描述</li>
+
+			<li class="">规格参数</li>
+
+			<li class="">用户评价</li>
+		</ul>
+
+
+		<div class="detail_info">
+			<div class="detail_info_item">
+			{{.goods.GoodsContent | Str2HTML}}
+			</div>
+			<div class="detail_info_item">
+				<ul>
+					{{range $key, $value := .goodsAttr}}
+						{{if ne $value.AttributeValue ""}}
+						<li class="row clearfix">
+							<div class="span5">
+								<!-- title -->
+								<h2>{{$value.AttributeTitle}}</h2>
+							</div>
+							<!-- value -->
+							<div class="span15">
+								{{$value.AttributeValue | FormatMarkdown | Str2HTML}}
+							</div>
+						</li>
+						{{end}}
+					{{end}}
+				</ul>
+			</div>
+
+
+			<div class="detail_info_item">
+				<ul class="comment_list">
+					<li>
+						<div>
+							<img src="https://www.itying.com/themes/itying/images/stars5.gif">
+						</div>
+						<p>这已经是第六部了，一如既往地好用。美中不足得是，尾插和数据线的链接口，用过一段时间，就会有充电接触不良的问题，希望厂家将来有改进。</p>
+
+						<p class="eval-order-info"> <span class="eval-time">2018-11-18
+								14:00:35</span><span>月岩白</span><span>6GB+64GB</span><span></span></p>
+
+					</li>
+					<li>
+						<div>
+							<img src="https://www.itying.com/themes/itying/images/stars5.gif">
+						</div>
+						<p>这已经是第六部了，一如既往地好用。美中不足得是，尾插和数据线的链接口，用过一段时间，就会有充电接触不良的问题，希望厂家将来有改进。</p>
+
+						<p class="eval-order-info"> <span class="eval-time">2018-11-18
+								14:00:35</span><span>月岩白</span><span>6GB+64GB</span><span></span></p>
+
+					</li>
+					<li>
+						<div>
+							<img src="https://www.itying.com/themes/itying/images/stars5.gif">
+						</div>
+						<p>这已经是第六部了，一如既往地好用。美中不足得是，尾插和数据线的链接口，用过一段时间，就会有充电接触不良的问题，希望厂家将来有改进。</p>
+
+						<p class="eval-order-info"> <span class="eval-time">2018-11-18
+								14:00:35</span><span>月岩白</span><span>6GB+64GB</span><span></span></p>
+
+					</li>
+					<li>
+						<div>
+							<img src="https://www.itying.com/themes/itying/images/stars5.gif">
+						</div>
+						<p>这已经是第六部了，一如既往地好用。美中不足得是，尾插和数据线的链接口，用过一段时间，就会有充电接触不良的问题，希望厂家将来有改进。</p>
+
+						<p class="eval-order-info"> <span class="eval-time">2018-11-18
+								14:00:35</span><span>月岩白</span><span>6GB+64GB</span><span></span></p>
+
+					</li>
+				</ul>
+			</div>
+
+
+		</div>
+
+	</div>
+
+
+
+</div>
+
+<script>
+	$("#addCart").click(function(){
+		var goods_id = $("#title").attr("goods_id");
+		var color_id = $("#color_list .active").attr("color_id")
+		location.href = "/cart/add?goods_id="+goods_id+"&color_id="+color_id
+	})
+</script>
+
+
+{{template "default/public/page_footer.html" .}}
+
+
+</body>
+
+</html>
+{{end}}

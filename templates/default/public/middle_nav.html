@@ -1,0 +1,67 @@
+{{define "default/public/middle_nav.html"}}
+<!-- start banner_x -->
+		<div class="banner_x center">
+			<a href="/"><div class="logo fl"></div></a>
+			<div class="nav fl">
+                <ul class="clearfix" id="nav_list">
+                    <li class="link-category">
+                        <a href="#">全部商品分类</a>
+                        <div class="banner_y center">
+                            <div class="nav">
+                                <ul>
+                                    {{range $key, $topCate := .goodsCateList}}
+                                    <li>
+                                        <a href={{if eq $topCate.Link ""}} "category?cate_id={{$topCate.Id}}" {{else}} {{$topCate.Link}} {{end}}>{{$topCate.Title}}</a>
+                                        <div class="pop">
+                                            <ol class="cate_list clear">
+                                                {{range $k, $subCate := $topCate.GoodsCateItems}}
+                                                <li>
+                                                    <div class="xuangou_left">
+                                                        <a href={{if eq $subCate.Link ""}} "category?cate_id={{$subCate.Id}}" {{else}} {{$subCate.Link}} {{end}} class="clearfix">
+                                                            <div class="img f1">
+                                                                <img src="{{$subCate.CateImg | FormatImage}}" alt="{{$subCate.Title}}">
+                                                            <span class="f1">{{$subCate.Title}}</span>
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </li>
+                                                {{end}}
+                                            </ol>
+                                        </div>
+                                    </li>
+                                    {{end}}
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    {{range $idx, $middleNav := .middleNavList}}
+                    <li>
+                        <a href="{{$middleNav.Link}}">{{$middleNav.Title}}</a>
+                        <ol class="children-list clearfix">
+                            {{range $i, $goods := $middleNav.RelationGoods}}
+                            <li>
+                                <a href="#">
+                                    <img src="{{$goods.GoodsImg | FormatImage}}" />
+                                    <p>{{$goods.Title}}</p>
+                                </a>
+                            </li>
+                            {{end}}
+                        </ol>
+                    </li>
+                    {{end}}
+			    </ul>
+			</div>
+			<div class="search fr">
+				<form action="" method="post">
+					<div class="text fl">
+						<input type="text" class="shuru"  placeholder="小米6&nbsp;小米MIX现货">
+					</div>
+					<div class="submit fl">
+						<input type="submit" class="sousuo" value="搜索"/>
+					</div>
+					<div class="clear"></div>
+				</form>
+				<div class="clear"></div>
+			</div>
+		</div>
+        {{end}}
